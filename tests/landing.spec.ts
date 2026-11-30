@@ -153,3 +153,77 @@ test("mobile navigation, keyboard tabs, accordions and reduced motion work", asy
   await expect(page.locator("#service-3")).toBeVisible();
   await expect(page.locator("#service-0")).toBeHidden();
 });
+
+test("hero loops, pointer responds and animated overlays complete their exits", async ({
+  page,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const gradient = page.locator(".glass-fallback");
+  await expect(gradient).toHaveCSS("animation-iteration-count", "infinite");
+  const before = await gradient.evaluate((e) => getComputedStyle(e).transform);
+  await expect
+    .poll(() => gradient.evaluate((e) => getComputedStyle(e).transform))
+    .not.toBe(before);
+  await expect(page.locator("body")).not.toContainText("\u2014");
+  await expect(page).not.toHaveTitle(/\u2014/);
+  const card = page.getByRole("button", {
+    name: "View Freedom Fun USA case study",
+    exact: true,
+  });
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator("..")).toHaveAttribute("data-reveal", "visible");
+  if (info.project.name === "desktop") {
+    const rect = await card.boundingBox();
+    await page.mouse.move(
+      rect!.x + rect!.width * 0.75,
+      rect!.y + rect!.height * 0.3,
+    );
+    await expect
+      .poll(() =>
+        card.evaluate((e) =>
+          (e as HTMLElement).style.getPropertyValue("--tilt-y"),
+        ),
+      )
+      .not.toBe("");
+    await page.mouse.move(1, 1);
+    await expect
+      .poll(() =>
+        card.evaluate((e) =>
+          (e as HTMLElement).style.getPropertyValue("--tilt-y"),
+        ),
+      )
+      .toBe("");
+  }
+  await card.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).not.toContainText("\u2014");
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+  await dialog.getByRole("button", { name: "Close dialog" }).click();
+  await expect(dialog).toHaveAttribute("data-closing", "true");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  await expect(card).toBeFocused();
+  if (info.project.name === "mobile") {
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveAttribute(
+      "data-closing",
+      "true",
+    );
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+  const accordion = page.getByRole("button", { name: /Custom JavaScript/ });
+  await accordion.click();
+  await expect(page.locator("#service-3")).toBeVisible();
+  await accordion.click();
+  await expect(page.locator("#service-3")).toBeHidden();
+  await expect(accordion).toHaveAttribute("aria-expanded", "false");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(gradient).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero-art canvas")).toHaveCount(0);
+  await expect(page.locator('[data-reveal="pending"]')).toHaveCount(0);
+});

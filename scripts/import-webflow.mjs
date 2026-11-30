@@ -14,7 +14,10 @@ try {
         if (!e) return "";
         const c = e.cloneNode(true);
         c.querySelectorAll("br").forEach((b) => b.replaceWith(" "));
-        return c.textContent.replace(/\s+/g, " ").trim();
+        return c.textContent
+          .replace(/\u2014/g, " - ")
+          .replace(/\s+/g, " ")
+          .trim();
       };
       const sections = [...d.querySelectorAll("section")];
       const intro = (s) => ({
@@ -64,7 +67,7 @@ try {
       const projects = [...d.querySelectorAll("#work .work-card")].map((c) => {
         const name = text(c.querySelector("h3"));
         const detail = modals.find(
-          (m) => m.title === name || m.title.startsWith(name + " —"),
+          (m) => m.title === name || m.title.startsWith(name + " -"),
         );
         return {
           name,

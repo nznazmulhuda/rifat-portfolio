@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
@@ -10,7 +10,6 @@ import {
   Menu,
   X,
   Plus,
-  Minus,
   Mail,
   MessageCircle,
   Download,
@@ -24,6 +23,9 @@ import {
   Braces,
   ChartNoAxesCombined,
 } from "lucide-react";
+import { AnimatedPanel } from "@/components/animated-panel";
+import { StatCounter } from "@/components/stat-counter";
+import { usePortfolioMotion } from "@/hooks/use-portfolio-motion";
 import content from "@/data/portfolio.json";
 import assetManifest from "@/data/assets.json";
 
@@ -121,6 +123,30 @@ function SocialLinks() {
     </div>
   );
 }
+const ModalCloseContext = createContext<() => void>(() => {});
+function MobileMenu() {
+  const close = useContext(ModalCloseContext);
+  return (
+    <div id="mobile-menu" className="mobile-menu">
+      <p className="availability">
+        <i />
+        {content.availability}
+      </p>
+      <p className="eyebrow">Rifat Hossain</p>
+      {nav.map(([label, id], i) => (
+        <a href={`#${id}`} key={id} onClick={close}>
+          <span>0{i + 1}</span>
+          {label}
+          <ArrowUpRight size={26} />
+        </a>
+      ))}
+      <RollButton href={content.contact.whatsapp} onClick={close}>
+        Let’s Talk
+      </RollButton>
+    </div>
+  );
+}
+
 function Modal({
   title,
   children,
@@ -131,46 +157,83 @@ function Modal({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const closing = useRef(false);
+  const exitAnimation = useRef<Animation | null>(null);
   useEffect(() => {
-    const el = ref.current;
+    const element = ref.current;
     const trigger =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    el?.showModal();
-    const prev = document.body.style.overflow;
+    element?.showModal();
+    const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prev;
-      el?.close();
+      exitAnimation.current?.cancel();
+      document.body.style.overflow = previous;
+      element?.close();
       requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
     };
   }, []);
+  function close() {
+    if (closing.current) return;
+    const element = ref.current;
+    if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    closing.current = true;
+    element.dataset.closing = "true";
+    const isMenu = title === "Navigation menu";
+    const current = getComputedStyle(element);
+    const animation = element.animate(
+      [
+        { opacity: current.opacity, transform: current.transform },
+        {
+          opacity: isMenu ? 1 : 0,
+          transform: isMenu
+            ? "translateY(110%) scale(1)"
+            : "translateY(20px) scale(.975)",
+        },
+      ],
+      {
+        duration: isMenu ? 360 : 240,
+        easing: "cubic-bezier(.4,0,.2,1)",
+        fill: "forwards",
+      },
+    );
+    exitAnimation.current = animation;
+    animation.finished.then(onClose).catch(() => {});
+  }
   return (
     <dialog
       ref={ref}
-      className="detail-modal"
+      className={`detail-modal ${title === "Navigation menu" ? "menu-dialog" : ""}`}
       aria-label={title}
-      onCancel={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close();
       }}
     >
       <div className="modal-inner">
         <button
           className="close-button"
           aria-label="Close dialog"
-          onClick={onClose}
+          onClick={close}
         >
           <X size={20} />
         </button>
-        {children}
+        <ModalCloseContext value={close}>{children}</ModalCloseContext>
       </div>
     </dialog>
   );
 }
 
 export default function Home() {
+  usePortfolioMotion();
   const [menu, setMenu] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [tab, setTab] = useState("Projects");
@@ -204,6 +267,7 @@ export default function Home() {
   }
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -251,7 +315,7 @@ export default function Home() {
         </div>
         <div className="hero-content container">
           <p className="eyebrow">
-            {content.name} — Webflow Developer & Frontend Engineer
+            {content.name} - Webflow Developer & Frontend Engineer
           </p>
           <h1>
             Building high-performing
@@ -291,7 +355,7 @@ export default function Home() {
           <div className="container stats-grid">
             {content.stats.map((s) => (
               <div key={s.label}>
-                <strong>{s.value}</strong>
+                <StatCounter value={s.value} />
                 <span>{s.label}</span>
               </div>
             ))}
@@ -342,6 +406,7 @@ export default function Home() {
             </div>
             <div
               className="project-grid"
+              key={tab}
               id={`panel-${tab.toLowerCase()}`}
               role="tabpanel"
               aria-labelledby={`tab-${tab.toLowerCase()}`}
@@ -440,20 +505,14 @@ export default function Home() {
                       >
                         <span className="item-number">0{i + 1}</span>
                         <h3>{s.title}</h3>
-                        {service === i ? (
-                          <Minus size={19} />
-                        ) : (
-                          <Plus size={19} />
-                        )}
+                        <Plus size={19} className="accordion-toggle-icon" />
                       </button>
-                      <div
-                        className="service-body"
-                        id={`service-${i}`}
-                        hidden={service !== i}
-                      >
-                        <Icon size={23} />
-                        <p>{s.description}</p>
-                      </div>
+                      <AnimatedPanel id={`service-${i}`} open={service === i}>
+                        <div className="service-body">
+                          <Icon size={23} />
+                          <p>{s.description}</p>
+                        </div>
+                      </AnimatedPanel>
                     </div>
                   );
                 })}
@@ -710,26 +769,7 @@ export default function Home() {
       </footer>
       {menu && (
         <Modal title="Navigation menu" onClose={() => setMenu(false)}>
-          <div id="mobile-menu" className="mobile-menu">
-            <p className="availability">
-              <i />
-              {content.availability}
-            </p>
-            <p className="eyebrow">Rifat Hossain</p>
-            {nav.map(([label, id], i) => (
-              <a href={`#${id}`} key={id} onClick={() => setMenu(false)}>
-                <span>0{i + 1}</span>
-                {label}
-                <ArrowUpRight size={26} />
-              </a>
-            ))}
-            <RollButton
-              href={content.contact.whatsapp}
-              onClick={() => setMenu(false)}
-            >
-              Let’s Talk
-            </RollButton>
-          </div>
+          <MobileMenu />
         </Modal>
       )}
       {project && (

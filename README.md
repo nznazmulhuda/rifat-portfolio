@@ -1,4 +1,4 @@
-# Rifat Hossain — Portfolio
+# Rifat Hossain - Portfolio
 
 A single-page Next.js portfolio using the existing Axion-inspired orange, white and fluted-glass design, populated with content from [Rifat’s previous Webflow portfolio](https://rhr-portfolio.webflow.io/).
 
@@ -58,3 +58,11 @@ npm run start
 ```
 
 The only portfolio page is `/`. Project details open in accessible dialogs on the same page.
+
+## Motion
+
+The hero has a continuous orange gradient loop, including its CSS fallback. The page adds staggered scroll reveals, mouse parallax, restrained card tilt and spotlights, magnetic buttons, count-up statistics, hover details, tab entrances, animated service accordions, and modal/menu entrances and exits. Case-study screenshot expanders animate in browsers that support intrinsic size transitions.
+
+Motion uses CSS, IntersectionObserver and the Web Animations API with no additional runtime dependencies. Touch devices skip pointer effects. The OS/browser reduced-motion setting removes decorative loops, parallax, reveals and animated overlay delays; content and navigation remain available. The previous portfolio has no FAQ section, so the existing service accordions receive the open/close treatment without adding a new section.
+
+Visible content and page metadata use normal spaces or hyphens instead of em dashes. The content importer normalizes this punctuation on future refreshes too.
