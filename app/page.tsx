@@ -7,107 +7,53 @@ import {
   ArrowRight,
   ArrowUpRight,
   ArrowDown,
-  Clock,
   Menu,
   X,
   Plus,
   Minus,
-  Link2,
-  Check,
+  Mail,
+  MessageCircle,
+  Download,
+  Code2,
+  Layers,
+  Sparkles,
+  Database,
+  Workflow,
+  Gauge,
+  Crosshair,
+  Braces,
+  ChartNoAxesCombined,
 } from "lucide-react";
+import content from "@/data/portfolio.json";
+import assetManifest from "@/data/assets.json";
+
 const HeroShader = dynamic(() => import("@/components/hero-shader"), {
   ssr: false,
 });
+const assets: Record<string, string> = assetManifest;
+const asset = (url: string) => assets[url];
 const nav = [
-  ["Projects", "projects"],
-  ["Studio", "studio"],
-  ["Journal", "journal"],
-  ["Connect", "connect"],
+  ["About", "about"],
+  ["Work", "work"],
+  ["Journey", "experience"],
+  ["Contact", "cta"],
 ];
-const projects = [
+const serviceIcons = [Code2, Database, Sparkles, Braces, Workflow, Gauge];
+const whyIcons = [Crosshair, Code2, Layers, ChartNoAxesCombined];
+const processMarks = ["◎", "↗", "✳", "⌘", "↑"];
+const socials = [
+  { label: "LinkedIn", href: content.contact.linkedin, icon: LinkedinIcon },
   {
-    name: "Narrativ",
-    type: "Digital experience · Creative development",
-    description:
-      "Winner of Site of the Month 2025 — an interactive 3D showcase driving record engagement",
-    video: "hf_20260516_122702_390f5305-8719-41d5-ae80-d23ab3796c28.mp4",
-    detail:
-      "An immersive, story-first direction for a brand with something to say. Rich motion, expressive typography and a considered interaction system turn a portfolio into an experience.",
-    services: ["Art direction", "UX & UI design", "Creative development"],
-    className: "narrativ",
+    label: "Email",
+    href: `mailto:${content.contact.email}?subject=From%20portfolio`,
+    icon: Mail,
   },
-  {
-    name: "Luminar",
-    type: "Brand strategy · Web design",
-    description:
-      "Transforming a dated platform into a conversion-focused brand experience",
-    video: "hf_20260516_123323_f909c2b8-ff6c-4edf-882b-8ebcdbe389b5.mp4",
-    detail:
-      "Clarity at every touchpoint. A renewed visual identity and a carefully structured digital platform bring a sharper point of view to a growing brand.",
-    services: ["Brand strategy", "Visual identity", "Website design"],
-    className: "luminar",
-  },
+  { label: "WhatsApp", href: content.contact.whatsapp, icon: MessageCircle },
 ];
-const articles = [
-  {
-    category: "Perspective",
-    title: "A good website looks right. A great one feels inevitable.",
-    read: "4 min read",
-    art: "art-glass",
-    body: [
-      "The most effective websites make a complex business feel simple. That begins before the first layout: understanding who you serve, what they need, and what makes your approach distinct.",
-      "Design gives that strategy a shape. Type establishes a voice, navigation creates a rhythm, and motion helps people understand where to look next. Each choice should earn its place.",
-      "Start with one question: what should someone understand in the first ten seconds? Build the experience around that answer, then test it with people who have never met your brand.",
-    ],
-  },
-  {
-    category: "Process",
-    title: "Why we start with questions, not moodboards.",
-    read: "3 min read",
-    art: "art-type",
-    body: [
-      "A moodboard can show a direction. It cannot explain why that direction matters. Before we collect references, we ask about the audience, the business, and the change the project needs to create.",
-      "A useful discovery session produces a shared problem statement, a clear set of priorities and a practical definition of success. Those become the criteria we use to evaluate ideas.",
-      "Once the right questions are on the table, visual exploration gets more focused. The goal is to find a direction that belongs to the brand and works for its audience.",
-    ],
-  },
-  {
-    category: "Field notes",
-    title: "Less noise. More signal. A case for considered design.",
-    read: "5 min read",
-    art: "art-orbit",
-    body: [
-      "Attention is finite. Every extra animation, message and call to action asks a visitor to spend a little more of it. A considered interface makes that spending worthwhile.",
-      "Restraint means choosing a hierarchy. One strong headline can do more than five competing messages. A quiet layout makes a distinctive detail memorable.",
-      "Audit a page by removing an element at a time. If the meaning gets clearer, keep it out. If the experience loses something useful, put it back with purpose.",
-    ],
-  },
-];
-const faqs = [
-  [
-    "What kind of brands do you work with?",
-    "We collaborate with ambitious founders, growing businesses and established teams ready for a new chapter. The best fit is a team that values clear thinking, thoughtful design and open collaboration.",
-  ],
-  [
-    "Can we work together remotely?",
-    "Absolutely. Our process is built for remote collaboration, with shared workspaces, scheduled check-ins and clear feedback rounds. We agree on a working rhythm that suits your time zone.",
-  ],
-  [
-    "How long does a project usually take?",
-    "A focused brand or website project typically takes 4–10 weeks. Scope, content readiness and development complexity affect the schedule. We map out milestones together before starting.",
-  ],
-  [
-    "How do you price your work?",
-    "Every engagement is scoped around your goals and deliverables. After an introductory conversation, we prepare a tailored proposal with the investment, timeline and responsibilities clearly outlined.",
-  ],
-  [
-    "Do you offer support after launch?",
-    "Yes. We can plan a handover, training and ongoing design or development support around your needs. Post-launch scope is agreed as part of the proposal.",
-  ],
-];
+
 function RollButton({
   children,
-  href = "#connect",
+  href = "#cta",
   dark = false,
   onClick,
 }: {
@@ -116,10 +62,12 @@ function RollButton({
   dark?: boolean;
   onClick?: () => void;
 }) {
+  const external = href.startsWith("https:");
   return (
     <a
       href={href}
       onClick={onClick}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`roll-button group ${dark ? "dark" : ""}`}
     >
       <span className="roll-window">
@@ -142,33 +90,35 @@ function Badge({ number, children }: { number: string; children: string }) {
     </div>
   );
 }
-function LondonClock() {
-  const [time, setTime] = useState("--:--");
-  useEffect(() => {
-    const tick = () =>
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Europe/London",
-          hour: "2-digit",
-          minute: "2-digit",
-        }).format(new Date()),
-      );
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
+function LinkedinIcon({ size = 18 }: { size?: number }) {
   return (
-    <span className="clock">
-      <Clock size={14} />
-      <span>{time} in London</span>
-    </span>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M5.4 7.4a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM3.7 9h3.4v11H3.7V9Zm5.5 0h3.3v1.5h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5.1V20h-3.4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H9.2V9Z" />
+    </svg>
   );
 }
-function Star() {
+function SocialLinks() {
   return (
-    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-      <path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6-.4-3 3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z" />
-    </svg>
+    <div className="social-links">
+      {socials.map(({ label, href, icon: Icon }) => (
+        <a
+          key={label}
+          href={href}
+          aria-label={label}
+          {...(href.startsWith("https:")
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+        >
+          <Icon size={18} />
+        </a>
+      ))}
+    </div>
   );
 }
 function Modal({
@@ -219,73 +169,60 @@ function Modal({
     </dialog>
   );
 }
-function ProjectVideo({ project }: { project: (typeof projects)[number] }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <>
-      {!failed && (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={`${project.name} project preview`}
-          onError={() => setFailed(true)}
-        >
-          <source
-            src={`https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/${project.video}`}
-            type="video/mp4"
-          />
-        </video>
-      )}
-      <span className="project-fallback" aria-hidden="true">
-        {project.name}
-        <small>A new perspective.</small>
-      </span>
-    </>
-  );
-}
+
 export default function Home() {
-  const [menu, setMenu] = useState(false),
-    [project, setProject] = useState<number | null>(null),
-    [article, setArticle] = useState<number | null>(null),
-    [openFaq, setOpenFaq] = useState<number | null>(0),
-    [service, setService] = useState(0),
-    [draft, setDraft] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [tab, setTab] = useState("Projects");
+  const [service, setService] = useState(0);
   const [reduced, setReduced] = useState(true);
   useEffect(() => {
-    const q = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(q.matches);
+    const query = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(query.matches);
     update();
-    q.addEventListener("change", update);
-    return () => q.removeEventListener("change", update);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
-  function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const body = `Hi Axion Studio,\n\nI'm ${data.get("name")} (${data.get("email")}).\nI'm interested in ${data.get("service")}.\nBudget: ${data.get("budget")}\n\n${data.get("message")}`;
-    window.location.href = `mailto:hello@axion.studio?subject=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(body)}`;
-    setDraft(true);
+  const visibleProjects = content.projects.filter((p) => p.kind === tab);
+  const project = selected === null ? null : content.projects[selected];
+  const templateLink = project?.detail?.links.find(
+    (l) => l.label === "Visit Template",
+  );
+  function switchTab(event: React.KeyboardEvent<HTMLButtonElement>) {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next =
+      event.key === "Home"
+        ? "Projects"
+        : event.key === "End"
+          ? "Templates"
+          : tab === "Projects"
+            ? "Templates"
+            : "Projects";
+    setTab(next);
+    document.getElementById(`tab-${next.toLowerCase()}`)?.focus();
   }
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="hero" id="top">
+      <header id="hero" className="hero">
         <div className="hero-art" aria-hidden="true">
           <div className="glass-fallback" />
           {!reduced && <HeroShader />}
         </div>
         <div className="nav-wrap">
-          <nav aria-label="Main navigation" className="navigation">
-            <a href="#top" className="logo" aria-label="Axion Studio home">
-              AX
+          <nav className="navigation" aria-label="Main navigation">
+            <a className="brand" href="#hero" aria-label="Rifat Hossain home">
+              <span className="logo">RH</span>
+              <span>
+                Rifat<span className="brand-dot">.</span>
+              </span>
             </a>
             <div className="desktop-links">
               {nav.map(([label, id]) => (
-                <a key={id} href={`#${id}`}>
+                <a href={`#${id}`} key={id}>
                   {label}
                 </a>
               ))}
@@ -293,156 +230,191 @@ export default function Home() {
             <div className="nav-right">
               <span className="availability">
                 <i />
-                Taking on projects for Q1 2026
+                {content.availability}
               </span>
-              <LondonClock />
-              <RollButton dark>Book a strategy call</RollButton>
+              <RollButton href={content.contact.whatsapp} dark>
+                Let’s Talk
+              </RollButton>
             </div>
             <button
               className="menu-toggle"
-              onClick={(event) => {
-                event.currentTarget.focus();
+              aria-controls="mobile-menu"
+              aria-expanded={menu}
+              onClick={(e) => {
+                e.currentTarget.focus();
                 setMenu(true);
               }}
-              aria-expanded={menu}
-              aria-controls="mobile-menu"
             >
               Menu <Menu size={16} />
             </button>
           </nav>
         </div>
         <div className="hero-content container">
-          <p className="eyebrow">Axion Studio</p>
+          <p className="eyebrow">
+            {content.name} — Webflow Developer & Frontend Engineer
+          </p>
           <h1>
-            We craft digital experiences
-            <br className="hidden sm:block" /> for brands ready to dominate
-            <br className="hidden sm:block" /> their category online.
+            Building high-performing
+            <br className="hidden sm:block" /> websites that drive results.
           </h1>
+          <p className="hero-description">{content.hero.description}</p>
           <div className="hero-actions">
-            <RollButton>Start a project</RollButton>
-            <a className="partner-badge" href="#projects">
-              <Star />
-              <span>Certified Partner</span>
-              <b>Featured</b>
-            </a>
+            <RollButton href="#work">View My Work</RollButton>
+            <RollButton dark href={content.contact.whatsapp}>
+              Let’s Talk
+            </RollButton>
           </div>
-          <a
-            className="scroll-cue"
-            href="#studio"
-            aria-label="Explore our studio"
-          >
-            <ArrowDown size={16} />
-            <span>Scroll to explore</span>
+          <a className="scroll-cue" href="#work">
+            <ArrowDown size={15} />
+            <span>Explore my work</span>
           </a>
         </div>
       </header>
       <main id="main">
-        <section id="studio" className="section about">
-          <div className="container">
-            <Badge number="1">Introducing Axion</Badge>
-            <h2>
-              Strategy-led creatives, delivering
-              <br className="hidden sm:block" /> results in digital and beyond.
-            </h2>
-            <div className="about-grid">
-              <div className="about-small">
-                <Image
-                  src="/images/studio-detail.webp"
-                  width={438}
-                  height={346}
-                  alt="Designer working on a laptop in a bright studio"
-                />
+        <div className="hero-skills">
+          <div className="container capability-grid">
+            {content.hero.capabilities.map((c, i) => {
+              const Icon = serviceIcons[i];
+              return (
+                <div key={c.title}>
+                  <Icon size={19} />
+                  <div>
+                    <h3>{c.title}</h3>
+                    <p>{c.description}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <section className="stats" aria-label="Career at a glance">
+          <div className="container stats-grid">
+            {content.stats.map((s) => (
+              <div key={s.label}>
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
               </div>
-              <div className="about-copy">
-                <p>
-                  Through research,
-                  <br className="hidden xl:block" /> creative thinking and
-                  <br className="hidden xl:block" /> iteration we help growing
-                  <br className="hidden xl:block" /> brands realize their
-                  <br className="hidden xl:block" /> digital full potential.
-                </p>
-                <RollButton href="#approach">About our studio</RollButton>
-              </div>
-              <div className="about-large">
-                <Image
-                  src="/images/studio.webp"
-                  width={900}
-                  height={600}
-                  alt="Creative team reviewing a wall of design sketches and sticky notes"
-                />
-              </div>
-            </div>
-            <div className="studio-principles">
-              <span>Independent minds. Shared ambition.</span>
-              <span>Strategy at the core</span>
-              <span>Craft in every detail</span>
-              <span>
-                Partners from day one <ArrowUpRight size={14} />
-              </span>
-            </div>
+            ))}
           </div>
         </section>
-        <section id="projects" className="section projects">
+        <section id="work" className="section projects">
           <div className="container">
-            <Badge number="2">Featured client work</Badge>
+            <Badge number="1">{content.work.label}</Badge>
             <div className="section-heading">
-              <h2 className="large-heading">Our projects</h2>
-              <p>
-                A little different.
+              <h2 className="large-heading">
+                Websites built
                 <br />
-                Always with a purpose.
-              </p>
+                for performance.
+              </h2>
+              <p>{content.work.description}</p>
             </div>
-            <div className="project-grid">
-              {projects.map((p, i) => (
-                <article key={p.name} className="project-card">
+            <div className="work-toolbar">
+              <div
+                className="work-tabs"
+                role="tablist"
+                aria-label="Work category"
+              >
+                {["Projects", "Templates"].map((t) => (
                   <button
-                    className={`project-media group ${p.className}`}
-                    onClick={() => setProject(i)}
-                    aria-label={`View ${p.name} case study`}
+                    key={t}
+                    id={`tab-${t.toLowerCase()}`}
+                    role="tab"
+                    aria-selected={tab === t}
+                    tabIndex={tab === t ? 0 : -1}
+                    aria-controls={`panel-${t.toLowerCase()}`}
+                    onKeyDown={switchTab}
+                    onClick={() => setTab(t)}
                   >
-                    <ProjectVideo project={p} />
-                    <span className={`project-link ${i === 1 ? "dark" : ""}`}>
-                      <span>{i === 0 ? "Learn more" : "View case study"}</span>
-                      {i === 0 ? <Link2 size={15} /> : <ArrowRight size={15} />}
-                    </span>
-                    <span className="project-index">
-                      0{i + 1} / SELECTED WORK
+                    {t}
+                    <span>
+                      {content.projects
+                        .filter((p) => p.kind === t)
+                        .length.toString()
+                        .padStart(2, "0")}
                     </span>
                   </button>
-                  <p className="project-description">{p.description}</p>
+                ))}
+              </div>
+              <span className="work-count">
+                Selected work /{" "}
+                {visibleProjects.length.toString().padStart(2, "0")}
+              </span>
+            </div>
+            <div
+              className="project-grid"
+              id={`panel-${tab.toLowerCase()}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${tab.toLowerCase()}`}
+              tabIndex={0}
+            >
+              {visibleProjects.map((p, i) => (
+                <article key={p.name} className="project-card">
+                  <button
+                    className="project-media group"
+                    onClick={(e) => {
+                      e.currentTarget.focus();
+                      setSelected(content.projects.indexOf(p));
+                    }}
+                    aria-label={`View ${p.name} case study`}
+                  >
+                    <Image
+                      src={asset(p.image + "#preview")}
+                      alt={`${p.name} website preview`}
+                      width={1400}
+                      height={1050}
+                      sizes="(max-width: 767px) 100vw, 50vw"
+                    />
+                    <span className="project-link">
+                      <span>View case study</span>
+                      <ArrowUpRight size={15} />
+                    </span>
+                    <span className="project-index">
+                      0{i + 1} /{" "}
+                      {p.kind === "Templates" ? "TEMPLATE" : "SELECTED WORK"}
+                    </span>
+                  </button>
+                  <p className="project-category">{p.category}</p>
                   <div className="project-meta">
                     <h3>{p.name}</h3>
-                    <span>{p.type}</span>
+                    <a
+                      href={p.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${p.name} live site`}
+                    >
+                      Live site <ArrowUpRight size={14} />
+                    </a>
                   </div>
+                  <p className="project-description">
+                    {p.name.startsWith("Callium")
+                      ? p.detail?.description
+                      : p.description}
+                  </p>
                 </article>
               ))}
             </div>
-            <p className="work-note">
-              <span className="tiny-cross">✳</span> Every brand has a next
-              chapter.{" "}
-              <a href="#connect">
-                Let’s write yours <ArrowUpRight size={14} />
-              </a>
-            </p>
           </div>
         </section>
         <section id="services" className="section services">
           <div className="container">
-            <Badge number="3">What we bring to the table</Badge>
+            <Badge number="2">{content.services.label}</Badge>
             <div className="two-column">
               <div>
                 <h2>
-                  Big-picture thinking.
+                  Solutions that go
                   <br />
-                  Detail-level doing.
+                  beyond the canvas.
                 </h2>
                 <p className="section-intro">
-                  From that first spark to the final interaction, we connect the
-                  dots between your brand and the people who matter.
+                  {content.services.description.replace("Webfiow", "Webflow")}
                 </p>
-                <a href="#connect" className="text-link">
-                  Find your next move <ArrowUpRight size={17} />
+                <a
+                  className="text-link"
+                  href={content.contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Let’s Talk <ArrowUpRight size={17} />
                 </a>
                 <div className="service-sculpture" aria-hidden="true">
                   <div />
@@ -451,314 +423,249 @@ export default function Home() {
                   <div />
                   <div />
                   <div />
-                  <span>Good things take shape.</span>
                 </div>
               </div>
               <div className="service-list">
-                {[
-                  {
-                    title: "Strategy & discovery",
-                    text: "Finding the right direction before making the first move. We uncover what makes your brand matter and build a clear foundation for everything that follows.",
-                    tags: [
-                      "Brand positioning",
-                      "Research & insights",
-                      "Creative direction",
-                    ],
-                  },
-                  {
-                    title: "Brand identity",
-                    text: "A distinct identity with room to grow. We shape cohesive visual and verbal systems that make your brand recognizable at every touchpoint.",
-                    tags: [
-                      "Visual identity",
-                      "Art direction",
-                      "Brand guidelines",
-                    ],
-                  },
-                  {
-                    title: "Web design & development",
-                    text: "Digital experiences that balance character with clarity. We design and build responsive websites with considered interactions and an intuitive path forward.",
-                    tags: [
-                      "UX & UI design",
-                      "Creative development",
-                      "Interaction design",
-                    ],
-                  },
-                  {
-                    title: "Ongoing creative partnership",
-                    text: "A creative team in your corner. From evolving your website to shaping the next campaign, we help your brand keep moving with consistency and purpose.",
-                    tags: [
-                      "Design support",
-                      "Website evolution",
-                      "Creative campaigns",
-                    ],
-                  },
-                ].map((s, i) => (
-                  <div
-                    className={`service-item ${service === i ? "active" : ""}`}
-                    key={s.title}
-                  >
-                    <button
-                      aria-expanded={service === i}
-                      aria-controls={`service-${i}`}
-                      onClick={() => setService(service === i ? -1 : i)}
-                    >
-                      <span className="item-number">0{i + 1}</span>
-                      <h3>{s.title}</h3>
-                      {service === i ? <Minus size={19} /> : <Plus size={19} />}
-                    </button>
+                {content.services.items.map((s, i) => {
+                  const Icon = serviceIcons[i];
+                  return (
                     <div
-                      id={`service-${i}`}
-                      hidden={service !== i}
-                      className="service-body"
+                      className={`service-item ${service === i ? "active" : ""}`}
+                      key={s.title}
                     >
-                      <p>{s.text}</p>
-                      <div className="tags">
-                        {s.tags.map((t) => (
-                          <span key={t}>{t}</span>
-                        ))}
+                      <button
+                        aria-expanded={service === i}
+                        aria-controls={`service-${i}`}
+                        onClick={() => setService(service === i ? -1 : i)}
+                      >
+                        <span className="item-number">0{i + 1}</span>
+                        <h3>{s.title}</h3>
+                        {service === i ? (
+                          <Minus size={19} />
+                        ) : (
+                          <Plus size={19} />
+                        )}
+                      </button>
+                      <div
+                        className="service-body"
+                        id={`service-${i}`}
+                        hidden={service !== i}
+                      >
+                        <Icon size={23} />
+                        <p>{s.description}</p>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
-        <section id="approach" className="section approach">
+        <section id="process" className="section approach">
           <div className="container">
-            <Badge number="4">The way we work</Badge>
+            <Badge number="3">{content.process.label}</Badge>
             <div className="section-heading">
               <h2>
-                A clear process.
-                <br />
-                Room for the unexpected.
+                From design to deployment,
+                <br />I build with purpose.
               </h2>
-              <p>
-                Close collaboration. Honest conversations.
-                <br />
-                Good energy, from start to finish.
-              </p>
+              <p>{content.process.description}</p>
             </div>
             <div className="process-grid">
-              {[
-                {
-                  title: "Discover",
-                  text: "We listen, ask better questions and get to the heart of your ambition. Together, we define the challenge worth solving.",
-                  mark: "◎",
-                },
-                {
-                  title: "Define",
-                  text: "We turn insights into a shared direction. A focused strategy, a clear scope and a creative vision to rally around.",
-                  mark: "↗",
-                },
-                {
-                  title: "Create",
-                  text: "We explore, design and build. Ideas become tangible through close collaboration and thoughtful iteration.",
-                  mark: "✳",
-                },
-                {
-                  title: "Launch & evolve",
-                  text: "We bring it all into the world, sweat the final details and equip your team for whatever comes next.",
-                  mark: "↗",
-                },
-              ].map((p, i) => (
+              {content.process.items.map((p, i) => (
                 <article key={p.title}>
                   <div className={`process-mark mark-${i}`} aria-hidden="true">
-                    {p.mark}
+                    {processMarks[i]}
                   </div>
                   <span className="process-number">0{i + 1} /</span>
                   <h3>{p.title}</h3>
-                  <p>{p.text}</p>
+                  <p>{p.description}</p>
                 </article>
               ))}
             </div>
-            <div className="approach-footer">
-              <span>
-                <i /> Small team. Direct access. No handoffs.
-              </span>
-              <RollButton href="#connect">Let’s make something</RollButton>
-            </div>
           </div>
         </section>
-        <section id="journal" className="section journal">
+        <section id="about" className="section about">
           <div className="container">
-            <Badge number="5">Ideas, observations & other things</Badge>
-            <div className="section-heading">
-              <h2>From the studio</h2>
-              <p>
-                A few things on our minds.
-                <br />
-                For the creatively curious.
-              </p>
-            </div>
-            <div className="journal-grid">
-              {articles.map((a, i) => (
-                <button
-                  className="journal-card"
-                  key={a.title}
-                  onClick={() => setArticle(i)}
-                >
-                  <div className={`journal-art ${a.art}`} aria-hidden="true">
-                    {i === 0 ? (
-                      <>
-                        <div className="glass-orb" />
-                        <span>FORM FOLLOWS FEELING.</span>
-                      </>
-                    ) : i === 1 ? (
-                      <>
-                        <span className="big-question">Why?</span>
-                        <span>BETTER QUESTIONS. BETTER DESIGN.</span>
-                      </>
-                    ) : (
-                      <>
-                        <div className="orbit" />
-                        <span>MAKE SPACE FOR WHAT MATTERS.</span>
-                      </>
-                    )}
-                    <span className="journal-arrow">
-                      <ArrowUpRight size={20} />
-                    </span>
-                  </div>
-                  <div className="article-meta">
-                    <span>{a.category}</span>
-                    <span>{a.read}</span>
-                  </div>
-                  <h3>{a.title}</h3>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section id="faq" className="section faq">
-          <div className="container two-column">
-            <div>
-              <Badge number="6">A few good questions</Badge>
-              <h2>Good to know.</h2>
-              <p className="section-intro">
-                Still curious about something?
-                <br />
-                <a href="#connect" className="inline-link">
-                  We’re an open book. Say hello <ArrowUpRight size={14} />
-                </a>
-              </p>
-            </div>
-            <div className="faq-list">
-              {faqs.map(([q, a], i) => (
-                <div className="faq-item" key={q}>
-                  <button
-                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    aria-expanded={openFaq === i}
-                    aria-controls={`faq-answer-${i}`}
-                  >
-                    <span>{q}</span>
-                    {openFaq === i ? <Minus size={18} /> : <Plus size={18} />}
-                  </button>
-                  <p id={`faq-answer-${i}`} hidden={openFaq !== i}>
-                    {a}
-                  </p>
+            <Badge number="4">{content.about.label}</Badge>
+            <h2>
+              Hi, I’m Rifat <span className="orange-star">✳</span>
+              <br />
+              Webflow Developer &<br className="hidden sm:block" /> Frontend
+              Engineer.
+            </h2>
+            <div className="personal-about">
+              <div className="portrait-wrap">
+                <div className="portrait-art" aria-hidden="true" />
+                <Image
+                  src={asset(content.about.images[1])}
+                  alt="Rifat Hossain working at his laptop"
+                  width={558}
+                  height={447}
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                />
+                <div className="portrait-caption">
+                  <span>Rifat Hossain</span>
+                  <span>Developer. Problem solver.</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section id="connect" className="section contact">
-          <div className="container">
-            <Badge number="7">Great things start with a conversation</Badge>
-            <div className="contact-grid">
-              <div>
-                <h2>
-                  Have a good
-                  <br />
-                  feeling about this?<span className="orange-dot">●</span>
-                </h2>
-                <p>
-                  Tell us what you’re thinking.
-                  <br />
-                  Let’s see where we can take it.
-                </p>
-                <a className="email-link" href="mailto:hello@axion.studio">
-                  hello@axion.studio <ArrowUpRight size={24} />
-                </a>
-                <span className="contact-location">
-                  <Clock size={14} /> Based in London. Working everywhere.
-                </span>
               </div>
-              <form onSubmit={submit}>
-                <div className="form-row">
-                  <label>
-                    Your name
-                    <input
-                      required
-                      name="name"
-                      autoComplete="name"
-                      placeholder="Alex Morgan"
-                      maxLength={100}
-                    />
-                  </label>
-                  <label>
-                    Email address
-                    <input
-                      required
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      placeholder="alex@company.com"
-                    />
-                  </label>
+              <div className="personal-about-copy">
+                {content.about.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                <div className="about-actions">
+                  <RollButton href={content.about.resumeUrl}>
+                    Download Resume
+                  </RollButton>
+                  <SocialLinks />
                 </div>
-                <div className="form-row">
-                  <label>
-                    I’m interested in
-                    <select name="service" defaultValue="" required>
-                      <option value="" disabled>
-                        Select a service
-                      </option>
-                      <option>Brand strategy & identity</option>
-                      <option>Website design & development</option>
-                      <option>A complete brand experience</option>
-                      <option>Ongoing creative partnership</option>
-                    </select>
-                  </label>
-                  <label>
-                    Project budget
-                    <select name="budget" defaultValue="" required>
-                      <option value="" disabled>
-                        Select a range
-                      </option>
-                      <option>Under £5,000</option>
-                      <option>£5,000–£15,000</option>
-                      <option>£15,000–£30,000</option>
-                      <option>£30,000+</option>
-                      <option>Let’s discuss</option>
-                    </select>
-                  </label>
+              </div>
+            </div>
+            <div className="studio-principles">
+              <span>{content.hero.trustLabel}</span>
+              <span>2+ years with Webflow</span>
+              <span>3+ years of coding</span>
+              <span>
+                80+ projects contributed <ArrowUpRight size={14} />
+              </span>
+            </div>
+          </div>
+        </section>
+        <section id="why" className="section why">
+          <div className="container">
+            <Badge number="5">{content.why.label}</Badge>
+            <div className="section-heading">
+              <h2>
+                More than a developer.
+                <br />A problem solver.
+              </h2>
+              <p>{content.why.description}</p>
+            </div>
+            <div className="why-grid">
+              {content.why.items.map((w, i) => {
+                const Icon = whyIcons[i];
+                return (
+                  <article key={w.title}>
+                    <div className="why-icon">
+                      <Icon size={26} strokeWidth={1.4} />
+                      <span>0{i + 1}</span>
+                    </div>
+                    <h3>{w.title}</h3>
+                    <p>{w.description}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        <section id="experience" className="section journey">
+          <div className="container two-column">
+            <div className="journey-heading">
+              <Badge number="6">{content.journey.label}</Badge>
+              <h2>
+                Experience that
+                <br />
+                drives excellence.
+              </h2>
+              <p className="section-intro">{content.journey.description}</p>
+              <a
+                className="text-link"
+                href={content.about.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download Resume <Download size={16} />
+              </a>
+            </div>
+            <div className="timeline">
+              {content.journey.items.map((j, i) => (
+                <article key={j.organization} className="timeline-item">
+                  <span className="timeline-point" />
+                  <div className="timeline-top">
+                    <span>{i < 4 ? "Experience" : "Education"}</span>
+                    <time>{j.date}</time>
+                  </div>
+                  <h3>{j.title}</h3>
+                  <p className="organization">{j.organization}</p>
+                  <p className="timeline-description">{j.description}</p>
+                  {j.tools.length > 0 && (
+                    <div className="tags">
+                      {j.tools.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="tech" className="section tech">
+          <div className="container">
+            <Badge number="7">{content.tech.label}</Badge>
+            <div className="section-heading">
+              <h2>
+                The tools
+                <br />
+                behind my builds.
+              </h2>
+              <p>{content.tech.description}</p>
+            </div>
+            <div className="tech-grid">
+              {content.tech.groups.map((g, i) => (
+                <article key={g.title}>
+                  <div className="tech-heading">
+                    <span>0{i + 1}</span>
+                    <h3>{g.title}</h3>
+                  </div>
+                  <ul>
+                    {g.items.map((t) => (
+                      <li key={t.name}>
+                        <Image
+                          src={asset(t.icon)}
+                          alt=""
+                          width={24}
+                          height={24}
+                        />
+                        <span>{t.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="cta" className="section contact">
+          <div className="container">
+            <Badge number="8">Let’s Talk</Badge>
+            <div className="personal-contact">
+              <h2>
+                Have a project
+                <br />
+                or opportunity?
+                <br />
+                <span>Let’s build something great.</span>
+              </h2>
+              <div>
+                <p>{content.contact.description}</p>
+                <div className="contact-actions">
+                  <RollButton href={content.contact.whatsapp}>
+                    Let’s Talk
+                  </RollButton>
+                  <a href="#work" className="text-link">
+                    View My Work <ArrowUpRight size={16} />
+                  </a>
                 </div>
-                <label>
-                  A little about your project
-                  <textarea
-                    name="message"
-                    placeholder="The big idea, the challenge, the ambition…"
-                    required
-                    rows={3}
-                    maxLength={5000}
-                  />
-                </label>
-                <div className="form-bottom">
-                  <span>Opens your email app with your project brief.</span>
-                  <button className="roll-button dark" type="submit">
-                    Let’s talk{" "}
-                    <span className="button-arrow">
-                      <ArrowUpRight size={17} />
-                    </span>
-                  </button>
-                </div>
-                {draft && (
-                  <p className="form-status" role="status">
-                    <Check size={16} /> Your brief is ready in your email app.
-                    Send it from there, or email hello@axion.studio directly.
-                  </p>
-                )}
-              </form>
+                <a
+                  className="email-link"
+                  href={`mailto:${content.contact.email}?subject=From%20Portfolio`}
+                >
+                  {content.contact.email}
+                  <ArrowUpRight size={21} />
+                </a>
+                <SocialLinks />
+              </div>
             </div>
           </div>
         </section>
@@ -766,10 +673,13 @@ export default function Home() {
       <footer>
         <div className="container">
           <div className="footer-top">
-            <a href="#top" className="footer-signature">
-              <span className="logo">AX</span> Independent design.
-              <br />
-              Lasting impact.
+            <a className="footer-signature" href="#hero">
+              <span className="logo">RH</span>
+              <span>
+                Rifat Hossain
+                <br />
+                Webflow Developer & Frontend Engineer
+              </span>
             </a>
             <div className="footer-nav">
               {nav.map(([label, id]) => (
@@ -778,77 +688,124 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            <a href="#top" className="back-top">
+            <a href="#hero" className="back-top">
               Back to top <ArrowUpRight size={16} />
             </a>
           </div>
-          <div className="footer-wordmark" aria-label="Axion Studio">
-            axion<span>®</span>
+          <div className="footer-wordmark">
+            rifat<span className="wordmark-dot">.</span>
           </div>
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Axion Studio</span>
-            <span>Thoughtfully made. With a little edge.</span>
-            <LondonClock />
+            <span>
+              © {new Date().getFullYear()} Rifat Hossain. All rights reserved.
+            </span>
+            <a
+              href={`mailto:${content.contact.email}?subject=From%20Portfolio`}
+            >
+              {content.contact.email}
+            </a>
+            <SocialLinks />
           </div>
         </div>
       </footer>
       {menu && (
         <Modal title="Navigation menu" onClose={() => setMenu(false)}>
           <div id="mobile-menu" className="mobile-menu">
-            <LondonClock />
-            <p className="eyebrow">Explore Axion</p>
+            <p className="availability">
+              <i />
+              {content.availability}
+            </p>
+            <p className="eyebrow">Rifat Hossain</p>
             {nav.map(([label, id], i) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>
+              <a href={`#${id}`} key={id} onClick={() => setMenu(false)}>
                 <span>0{i + 1}</span>
                 {label}
                 <ArrowUpRight size={26} />
               </a>
             ))}
-            <RollButton onClick={() => setMenu(false)}>
-              Start a project
+            <RollButton
+              href={content.contact.whatsapp}
+              onClick={() => setMenu(false)}
+            >
+              Let’s Talk
             </RollButton>
           </div>
         </Modal>
       )}
-      {project !== null && (
+      {project && (
         <Modal
-          title={`${projects[project].name} case study`}
-          onClose={() => setProject(null)}
+          title={`${project.name} case study`}
+          onClose={() => setSelected(null)}
         >
-          <p className="eyebrow">Selected work / 0{project + 1}</p>
-          <h2>{projects[project].name}</h2>
-          <div className={`modal-project-media ${projects[project].className}`}>
-            <ProjectVideo project={projects[project]} />
+          <p className="eyebrow">{project.category}</p>
+          <h2>{project.detail?.title || project.name}</h2>
+          <p className="case-summary">
+            {project.name.startsWith("Callium")
+              ? project.detail?.description
+              : project.description}
+          </p>
+          <div className="case-links">
+            <RollButton dark href={project.liveUrl}>
+              Visit live site
+            </RollButton>
+            {templateLink && (
+              <a
+                className="text-link"
+                href={templateLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Template <ArrowUpRight size={16} />
+              </a>
+            )}
           </div>
-          <p className="modal-description">{projects[project].detail}</p>
-          <div className="tags">
-            {projects[project].services.map((s) => (
-              <span key={s}>{s}</span>
+          <Image
+            className="case-preview"
+            src={asset(project.image + "#preview")}
+            alt={`${project.name} website design`}
+            width={1400}
+            height={1050}
+            sizes="(max-width: 767px) 100vw, 740px"
+          />
+          <dl className="case-stats">
+            {project.detail?.stats.map((s) => (
+              <div key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="case-sections">
+            {project.detail?.details.map((s) => (
+              <section key={s.title}>
+                <h3>{s.title}</h3>
+                {s.paragraphs.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+                {s.tools.length > 0 && (
+                  <div className="tags">
+                    {s.tools.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                )}
+              </section>
             ))}
           </div>
-          <p className="project-disclaimer">
-            Concept showcase · Project descriptions supplied in the creative
-            brief.
-          </p>
-          <RollButton onClick={() => setProject(null)}>
-            Create something like this
-          </RollButton>
-        </Modal>
-      )}
-      {article !== null && (
-        <Modal title={articles[article].title} onClose={() => setArticle(null)}>
-          <p className="eyebrow">
-            {articles[article].category} / {articles[article].read}
-          </p>
-          <h2>{articles[article].title}</h2>
-          <div className="article-body">
-            {articles[article].body.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <RollButton onClick={() => setArticle(null)}>
-            Let’s talk about your brand
-          </RollButton>
+          <details className="full-project">
+            <summary>
+              Explore the full website preview <Plus size={17} />
+            </summary>
+            <Image
+              src={asset(project.image)}
+              alt={`${project.name} full website screenshot`}
+              width={1400}
+              height={4000}
+              sizes="(max-width: 767px) 100vw, 740px"
+              style={{ width: "100%", height: "auto" }}
+            />
+          </details>
+          <RollButton href={content.contact.whatsapp}>Contact me</RollButton>
         </Modal>
       )}
     </>

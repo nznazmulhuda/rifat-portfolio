@@ -1,0 +1,1277 @@
+{
+  "source": "https://rhr-portfolio.webflow.io/",
+  "name": "Rifat Hossain",
+  "shortName": "Rifat",
+  "role": "Webflow Developer & Frontend Engineer.",
+  "availability": "Open to global opportunities",
+  "hero": {
+    "portrait": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8c3f50374243f2d6092069_ChatGPT_Image_Aug_24__2026__06_54_45_PM-removebg-preview.webp",
+    "title": "Building high-performing websites that drive results.",
+    "description": "Webflow Developer & Frontend Engineer specializing in high-performance websites, CMS architecture, custom interactions, and third-party integrations. I combine clean development with thoughtful UX to build websites that look great, perform fast, and are easy to manage.",
+    "trustLabel": "Trusted by startups & brands",
+    "logos": [
+      "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a6ee9ed79f44fb33cd2a75e_Group.webp",
+      "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a6ee9ed79f44fb33cd2a75e_Group.webp",
+      "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a6ee9ed79f44fb33cd2a75e_Group.webp",
+      "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a6ee9ed79f44fb33cd2a75e_Group.webp",
+      "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a6ee9ed79f44fb33cd2a75e_Group.webp"
+    ],
+    "capabilities": [
+      {
+        "title": "Webflow CMS",
+        "description": "Dynamic & scalable"
+      },
+      {
+        "title": "Integrations",
+        "description": "APIs & third-party tools"
+      },
+      {
+        "title": "Responsive",
+        "description": "Pixel-perfect builds"
+      },
+      {
+        "title": "JavaScript",
+        "description": "Custom functionality"
+      },
+      {
+        "title": "GSAP",
+        "description": "Advanced interactions"
+      },
+      {
+        "title": "Performance",
+        "description": "Speed & SEO focused"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": "80+",
+      "label": "Projects Contributed"
+    },
+    {
+      "value": "2+",
+      "label": "Years with Webflow"
+    },
+    {
+      "value": "$50K+",
+      "label": "Revenue Supported"
+    },
+    {
+      "value": "100%",
+      "label": "Responsive Builds"
+    }
+  ],
+  "work": {
+    "label": "Selected Work",
+    "title": "Websites built for performance",
+    "description": "A selection of Webflow projects where strategy, design, development, performance, and interaction come together."
+  },
+  "projects": [
+    {
+      "name": "Freedom Fun USA",
+      "category": "Events & Entertainment",
+      "description": "Maintained a large-scale Webflow website, optimizing CMS content, responsive layouts, UI, and ongoing production updates.",
+      "kind": "Projects",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8d9ca2292ccc9211628a58_screencapture-freedomfunusa-2026-08-25-19_40_50%20(1).webp",
+      "liveUrl": "https://www.freedomfunusa.com/",
+      "detail": {
+        "title": "Freedom Fun USA",
+        "category": "Events & Entertainment",
+        "description": "Maintained a large-scale Webflow website, optimizing CMS content, responsive layouts, UI, and ongoing production updates.",
+        "links": [
+          {
+            "label": "Visit live site",
+            "href": "https://www.freedomfunusa.com/"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://www.freedomfunusa.com/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Production Website Maintenance"
+          },
+          {
+            "label": "YEAR",
+            "value": "2025-26"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "Website Maintenance & Optimization"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "Freedom Fun USA is a nationwide event and entertainment rental company offering experiences ranging from mobile laser tag and outdoor movies to foam parties, water activities, inflatables, VR, and other event attractions. I worked on the website as a Webflow Developer, contributing to the ongoing maintenance, updates, improvements, and optimization of an established production website."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "Webflow Developer · Website Maintenance I worked on the ongoing development and maintenance of the Freedom Fun USA website, making updates and improvements across the existing Webflow system while ensuring new changes remained consistent with the established design, content structure, and user experience."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "Freedom Fun USA operates across multiple markets and offers a large range of event services and rental products. The website therefore requires continuous content updates, page management, product changes, location-specific information, and responsive refinements. The challenge was to make ongoing improvements without disrupting the existing structure or user experience, while keeping the website consistent as its content and offerings evolved."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "Rather than rebuilding the website, I worked within its existing Webflow architecture and focused on maintaining, refining, and extending the production experience. This involved updating content and CMS-driven sections, refining layouts and components, resolving issues, improving responsive behavior, and making ongoing changes while preserving the consistency of the existing website."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": [
+              "Webflow",
+              "Webflow Interactions",
+              "Webflow CMS",
+              "JavaScript",
+              "Splide",
+              "Swiper",
+              "Airtable",
+              "WhaleSync",
+              "GTM"
+            ]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "My work helped keep the Freedom Fun USA website updated, responsive, and aligned with the company's evolving services and content while working within an established production Webflow environment. More importantly, the project gave me extensive hands-on experience working with a large, real-world Webflow website, teaching me how to safely modify existing structures, manage CMS-driven content, troubleshoot issues, and deliver improvements without disrupting the broader experience."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "Boutique Suites",
+      "category": "Hospitality & Boutique Hotel",
+      "description": "A premium boutique hotel website built from Figma, showcasing suites, experiences, and a seamless booking journey.",
+      "kind": "Projects",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8d9fccf9060f446fd0149b_screencapture-boutiquesuites-es-en-2026-08-25-19_58_20%20(1).webp",
+      "liveUrl": "https://www.boutiquesuites.es/en",
+      "detail": {
+        "title": "Boutique Suites",
+        "category": "Hospitality & Boutique Hotel",
+        "description": "Maintained a large-scale Webflow website, optimizing CMS content, responsive layouts, UI, and ongoing production updates.",
+        "links": [
+          {
+            "label": "Visit live site",
+            "href": "https://www.boutiquesuites.es/en"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://www.boutiquesuites.es/en"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Hotel Website"
+          },
+          {
+            "label": "YEAR",
+            "value": "2025-26"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "Responsive Multi-Page Website"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "Boutique Suites is an adults-only boutique retreat in Arcos de la Frontera, designed around intimate stays, thoughtful interiors, and a calm guest experience. I transformed the provided Figma design into a fully responsive Webflow website, translating the visual direction into a polished digital experience while building the site's content structure, interactions, responsive layouts, and booking-focused user journey."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "I was responsible for taking the approved Figma designs and turning them into a production-ready Webflow website from scratch. What I handled: Figma → Webflow Development, Responsive Implementation, CMS Structure, Multi-Page Development, Interactions & Animations, Suite Showcase, Booking/Availability Flow, Multilingual Structure, form implementation, and cross-device optimization."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "The challenge was to preserve the refined visual character of the Figma design while making the website practical and intuitive across different screen sizes. The website also needed to present multiple suites, pricing, amenities, group stays, concierge services, location information, and direct-booking benefits without making the experience feel overwhelming."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "I built the website from the ground up in Webflow, carefully translating the original layouts, typography, spacing, imagery, and visual hierarchy into responsive components. I structured the experience around the hotel's core offerings, giving visitors clear paths to explore suites, understand the property's benefits, discover group stays, and check availability."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": [
+              "Webflow",
+              "Webflow Interactions",
+              "Webflow CMS",
+              "Booking platforms",
+              "Figma"
+            ]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "The final result is a responsive, multi-page hospitality website that preserves the original design direction while creating a clear and engaging journey from discovering the property to exploring suites and checking availability. The project demonstrates my ability to take a detailed Figma design and turn it into a polished, scalable Webflow experience ready for real-world use."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "BNGlobal LLC",
+      "category": "Corporate & Social Impact",
+      "description": "A multi-page corporate experience bringing education, entertainment, healthcare, and leadership together under one unified digital identity.",
+      "kind": "Projects",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a43fd6afc149e1f08aebca8_Screenshot%202026-06-29%20170527.webp",
+      "liveUrl": "https://www.bnglobal.club/",
+      "detail": {
+        "title": "BNGlobal LLC",
+        "category": "Corporate & Social Impact",
+        "description": "A multi-page corporate experience bringing education, entertainment, healthcare, and leadership together under one unified digital identity.",
+        "links": [
+          {
+            "label": "Visit live site",
+            "href": "https://www.bnglobal.club/"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://www.bnglobal.club/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Multi-Industry Enterprise Website"
+          },
+          {
+            "label": "YEAR",
+            "value": "2026"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "Multi-Page Corporate Website"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "BNGlobal LLC is a faith-based global enterprise built around a broad vision of creating positive impact across education, entertainment, healthcare, and leadership. The website needed to bring these different divisions together under one cohesive digital identity while giving each area enough space to communicate its own mission, ideas, and offerings."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "I developed the website in Webflow, translating the visual direction into a structured, responsive multi-page experience and organizing the different business divisions into a consistent digital system. What I handled: Webflow development, Responsive implementation, multi-page website structure, content organization, Interactive sections, Typography and visual hierarchy, Navigation architecture, Responsive optimization, Cross-device refinement."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "BNGlobal operates across several very different areas, from education and healthcare to entertainment and leadership. Each division requires its own messaging, content structure, and visual storytelling. The challenge was to create a unified experience where visitors could immediately understand the broader BNGlobal vision while still being able to explore each division independently."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "One ecosystem. Four distinct experiences. I structured the website around a clear division-based architecture, giving each business area its own dedicated experience while maintaining consistency with the overall BNGlobal identity. The result is a scalable website structure that allows BNGlobal to communicate its broader mission from the homepage and then guide visitors into more detailed content through dedicated division pages."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": ["Webflow", "Webflow Interactions", "GSAP"]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "A unified digital home for a complex global vision. The final website gives BNGlobal a centralized digital platform where its diverse initiatives can coexist under one recognizable brand. Instead of treating each division as a separate website, the experience creates a clear relationship between the parent organization and its individual areas of impact—making the overall vision easier to explore and understand."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "Proactive Scans",
+      "category": "Healthcare & Diagnostics",
+      "description": "A prevention-focused healthcare experience combining diagnostic services, interactive risk assessment, personalized screening pathways, and consultation flows.",
+      "kind": "Projects",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/698c673751a14f277ae4475b_screencapture-proactive-scans-webflow-io-2026-02-11-17_25_22.webp",
+      "liveUrl": "https://proactive-scans.webflow.io/",
+      "detail": {
+        "title": "Proactive Scans",
+        "category": "Healthcare & Diagnostics",
+        "description": "A prevention-focused healthcare experience combining diagnostic services, interactive risk assessment, personalized screening pathways, and consultation flows.",
+        "links": [
+          {
+            "label": "Visit live site",
+            "href": "https://proactive-scans.webflow.io/"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://proactive-scans.webflow.io/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Healthcare & Diagnostics"
+          },
+          {
+            "label": "YEAR",
+            "value": "2025-26"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "Responsive Healthcare Website"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "A prevention-focused digital experience built around personalized care. Proactive Scans is a preventive diagnostics platform focused on early detection and personalized screening. The website communicates a complex healthcare offering through a clear, structured experience that guides visitors from understanding the service to exploring screening options and starting a personalized risk review."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "I developed the website in Webflow, focusing on translating the design into a responsive experience while building the interactive content structure and user journey. What I handled: Webflow Development, Responsive Implementation, Interactive Sections, Risk Assessment Interface, Screening/Package Presentation, Content Structure, CTA & Conversion Flow, Responsive Optimization, Cross-Device Refinement"
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "Proactive Scans offers multiple diagnostic modalities and personalized screening pathways. The challenge was to communicate this information without overwhelming visitors, while making the journey toward a consultation or screening package feel straightforward."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "I structured the experience around a clear progression: understand the value of proactive screening, explore the available diagnostic capabilities, understand the process, and then move toward a personalized recommendation or consultation. The interactive risk-review experience allows visitors to provide information such as age, smoking status, health goals, cardiac risk factors, family history, and genetics, after which the system presents a recommended screening package."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": [
+              "Webflow",
+              "Webflow Interactions",
+              "Webflow CMS",
+              "JavaScript"
+            ]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "A complex healthcare service turned into a clear digital experience. The final website combines educational content, service discovery, interactive screening guidance, and conversion pathways into one cohesive experience. Instead of simply presenting Proactive Scans' services, the website guides visitors through the reasoning behind the service and gives them clear next steps toward personalized screening and consultation."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "D7 Studio",
+      "category": "Studio / Brand Website",
+      "description": "A bold, editorial-style Webflow experience for a fashion design and brand-building studio, combining creative storytelling with a structured service experience.",
+      "kind": "Projects",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a43fce149c0ce4716f59229_Screenshot_36.webp",
+      "liveUrl": "https://d7studio-staging.webflow.io/",
+      "detail": {
+        "title": "D7 Studio",
+        "category": "Studio / Brand Website",
+        "description": "A bold, editorial-style Webflow experience for a fashion design and brand-building studio, combining creative storytelling with a structured service experience.",
+        "links": [
+          {
+            "label": "Visit live site",
+            "href": "https://d7studio-staging.webflow.io/"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://d7studio-staging.webflow.io/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Fashion & Creative Studio"
+          },
+          {
+            "label": "YEAR",
+            "value": "2026"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "Website"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "D7 Studio is a fashion design and brand-building studio focused on helping fashion and streetwear brands develop their visual identity, collections, techpacks, and creative direction. The website was designed as a highly visual digital experience that communicates D7 Studio's creative positioning while clearly presenting its services, selected work, process, testimonials, and brand-building offering."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "I handled the Webflow development and translated the creative direction into a responsive, interactive website with a strong focus on visual storytelling and smooth user experience."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "D7 Studio needed a digital presence that could communicate its creative personality immediately while still making a large amount of information easy to navigate. The website needed to balance bold visual storytelling with practical information about services, projects, process, testimonials, and the studio's broader brand-building system."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "I developed the website around a strong visual hierarchy, using large typography, imagery, structured content blocks, and interactive transitions to create a distinctive fashion-focused experience. Content was organized into clear sections so visitors can move naturally from the studio's positioning and selected work into its services, process, social proof, and conversion-focused contact section."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": ["Webflow", "Webflow Interactions", "JavaScript", "GSAP"]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "The final website brings D7 Studio's creative positioning into a cohesive digital experience, combining editorial visuals with structured content and clear conversion paths. The result is a website that doesn't simply present the studio's services — it communicates the studio's creative identity, process, credibility, and commercial offering through the experience itself."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "Lux Rides LA",
+      "category": "Transportation & Luxury",
+      "description": "A premium chauffeur service website built to showcase a luxury vehicle fleet and create a seamless path from vehicle discovery to booking.",
+      "kind": "Projects",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/698c691a69d2dab8e6ee6f23_screencapture-lux-rides-la-7c03f7-webflow-io-2026-02-11-17_31_34%20(1).webp",
+      "liveUrl": "https://lux-rides-la-7c03f7.webflow.io/",
+      "detail": {
+        "title": "Lux Rides LA",
+        "category": "Transportation & Luxury Services",
+        "description": "A premium chauffeur service website built to showcase a luxury vehicle fleet and create a seamless path from vehicle discovery to booking.",
+        "links": [
+          {
+            "label": "Visit live site",
+            "href": "https://lux-rides-la-7c03f7.webflow.io/"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://lux-rides-la-7c03f7.webflow.io/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Luxury Transportation"
+          },
+          {
+            "label": "YEAR",
+            "value": "2025"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "Website"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "A premium chauffeur service website designed to showcase Lux Rides LA's luxury fleet and provide a streamlined path toward booking. The experience combines high-end visual presentation with structured vehicle content and clear calls to action."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "Webflow Developer responsible for the responsive implementation, CMS structure, vehicle showcase, interactions, booking integration, and final optimization."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "Create a luxury digital experience that communicates trust and exclusivity while making it easy for visitors to explore a diverse vehicle fleet and start a reservation."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "Built a fleet-first Webflow experience with dedicated vehicle content, strong visual hierarchy, responsive layouts, and prominent booking CTAs connected to the external reservation system."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": [
+              "Webflow",
+              "Webflow Interactions",
+              "Webflow CMS",
+              "JavaScript",
+              "Booking platforms"
+            ]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "A polished, responsive Webflow website that brings the luxury transportation brand online while providing a clear path from vehicle discovery to booking."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "Domiq",
+      "category": "Home Services · Business · Webflow Template",
+      "description": "Domiq is a modern home-services Webflow template designed for businesses offering HVAC, plumbing, cleaning, repairs, and general home maintenance services.",
+      "kind": "Templates",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6ab2abd13a4c95aeee6daebc_screencapture-domiq-template-webflow-io-2026-09-22-22_20_59%20(1).webp",
+      "liveUrl": "https://domiq-template.webflow.io/",
+      "detail": {
+        "title": "Domiq — Home Services",
+        "category": "Webflow Template · Home Services · Business",
+        "description": "Domiq is a modern home-services Webflow template designed for businesses offering HVAC, plumbing, cleaning, repairs, and general home maintenance services.",
+        "links": [
+          {
+            "label": "Visit Template",
+            "href": "https://webflow.com/templates/html/domiq-website-template"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://domiq-template.webflow.io/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Webflow Template"
+          },
+          {
+            "label": "YEAR",
+            "value": "2026"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "25+ Pages"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "Domiq is a modern home-services Webflow template designed for businesses offering HVAC, plumbing, cleaning, repairs, and general home maintenance services. The website combines a clean visual system with service-focused layouts, project showcases, testimonials, FAQs, contact forms, and reusable content sections to create a professional digital presence for home-service businesses."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "Webflow Designer & Developer As the Webflow Developer, I was responsible for transforming the Domiq design into a fully responsive and scalable Webflow website. I handled the complete Webflow development, including responsive layouts, CMS setup, reusable components, interactions and animations, custom code, forms, and overall website structure, while keeping the build clean, maintainable, and optimized for performance and SEO."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "Home-service businesses need websites that communicate trust, reliability, and professionalism while making it easy for potential customers to understand their services and get in touch. The goal was to create a flexible Webflow template that could support different home-service businesses while maintaining a consistent visual system, responsive experience, and scalable page structure."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "I developed Domiq in Webflow with a structured and reusable approach, focusing on responsive layouts, CMS-powered content, reusable components, and interactive sections. The template includes dedicated pages for services, case studies, pricing, blog content, FAQs, about, and contact, making it adaptable for different types of home-service businesses."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": [
+              "Webflow",
+              "Webflow Interactions",
+              "Webflow CMS",
+              "GSAP",
+              "Figma"
+            ]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "A polished, responsive Webflow template that provides home-service businesses with a scalable foundation for presenting their services, projects, content, and customer information in a professional and conversion-focused way."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "Callium — AI Call Center",
+      "category": "AI SaaS · Voice Automation · Webflow Template",
+      "description": "A modern agritech Webflow template built from scratch to showcase smart farming solutions, technology, and sustainable agriculture.",
+      "kind": "Templates",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6ab2ae5038b54c146b408d47_screencapture-callium-webflow-io-2026-09-22-22_25_11%20(1).webp",
+      "liveUrl": "https://callium.webflow.io/",
+      "detail": {
+        "title": "Callium — AI Call Center",
+        "category": "Webflow Template · AI SaaS · Voice Automation",
+        "description": "Callium is a modern Webflow template designed for AI voice agent platforms, call center software, customer support automation, and SaaS startups.",
+        "links": [
+          {
+            "label": "Visit Template",
+            "href": "https://webflow.com/templates/html/callium-website-template"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://callium.webflow.io/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Webflow Template"
+          },
+          {
+            "label": "YEAR",
+            "value": "2026"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "15+ Pages"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "Callium is a modern Webflow template designed for AI voice agent platforms, call center software, customer support automation, and SaaS startups. I developed the template into a responsive and scalable Webflow experience, focusing on clean layouts, reusable components, CMS-driven content, interactive sections, pricing structures, and detailed product-focused pages."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "Webflow Designer & Developer As the Webflow Developer, I was responsible for transforming the Callium design into a fully responsive and scalable Webflow website. I handled the Webflow development, responsive layouts, CMS implementation, reusable components, interactions and animations, pricing sections, forms, and overall page structure while maintaining a clean and organized build that could be easily customized for different AI SaaS businesses."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "AI SaaS products often need to communicate complex technology without overwhelming users. The website needed to present Callium's AI voice capabilities, workflows, integrations, pricing, use cases, and business benefits through a clear and engaging interface. The goal was to create a flexible Webflow template that could work for different AI communication and SaaS businesses while maintaining a consistent design system and responsive experience."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "I built Callium in Webflow with a structured and reusable approach, combining responsive layouts with CMS-powered content, interactive product sections, pricing components, case studies, industry-specific pages, and conversion-focused CTAs. The structure allows businesses to showcase AI voice agents, automation workflows, integrations, analytics, security features, and different SaaS use cases in one scalable website."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": [
+              "Webflow",
+              "Webflow Interactions",
+              "Webflow CMS",
+              "GSAP",
+              "Figma"
+            ]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "A polished and scalable AI SaaS Webflow template that gives AI voice, customer support, and automation businesses a complete foundation for presenting their product, use cases, integrations, pricing, and customer success stories."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "name": "CropIntel",
+      "category": "Agriculture · Agritech · Webflow Template",
+      "description": "A modern agritech Webflow template built from scratch to showcase smart farming solutions, technology, and sustainable agriculture.",
+      "kind": "Templates",
+      "image": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a984dd263f2bd5f4b78c5ea_screencapture-cropintel-webflow-io-2026-09-02-22_15_57%20(1).webp",
+      "liveUrl": "https://cropintel.webflow.io/",
+      "detail": {
+        "title": "CropIntel",
+        "category": "Agriculture · Agritech · Webflow Template",
+        "description": "A modern agritech Webflow template built from scratch to showcase smart farming solutions, technology, and sustainable agriculture.",
+        "links": [
+          {
+            "label": "Visit Template",
+            "href": "https://webflow.com/templates/html/cropintel-website-template"
+          },
+          {
+            "label": "Contact me",
+            "href": "https://wa.me/8801785548761"
+          },
+          {
+            "label": "View live site",
+            "href": "https://cropintel.webflow.io/"
+          }
+        ],
+        "stats": [
+          {
+            "label": "TYPE",
+            "value": "Webflow Template"
+          },
+          {
+            "label": "YEAR",
+            "value": "2026"
+          },
+          {
+            "label": "ROLE",
+            "value": "Webflow Developer"
+          },
+          {
+            "label": "Deliverable",
+            "value": "15+ Pages"
+          }
+        ],
+        "details": [
+          {
+            "title": "Overview",
+            "paragraphs": [
+              "CropIntel is a modern agriculture and agritech Webflow template designed for smart farming platforms, agricultural businesses, and technology-driven agriculture companies. The website combines a bold visual system with structured content, CMS functionality, responsive layouts, and interactive experiences to create a professional digital presence for the agritech industry."
+            ],
+            "tools": []
+          },
+          {
+            "title": "My Role",
+            "paragraphs": [
+              "Webflow Designer & Developer I handled the project from concept to final Webflow implementation, including the responsive layout, CMS architecture, reusable components, animations, interactions, and overall website structure."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Challenge",
+            "paragraphs": [
+              "The goal was to create an agriculture-focused template that felt modern and technology-driven, rather than using the traditional visual style commonly associated with agricultural websites. It also needed to work as a flexible template that could accommodate different agritech businesses, services, case studies, blogs, and conversion-focused content."
+            ],
+            "tools": []
+          },
+          {
+            "title": "The Solution",
+            "paragraphs": [
+              "Modern agritech visual direction, responsive layouts across devices, reusable Webflow components, CMS-powered blog, case study structure, custom GSAP animations & interactions, interactive content sections, SEO-friendly page structure, conversion-focused CTAs, organized style guide, multiple inner pages, CSS Grid, Forms, and reusable sections."
+            ],
+            "tools": []
+          },
+          {
+            "title": "Technology Used",
+            "paragraphs": [],
+            "tools": [
+              "Webflow",
+              "Webflow Interactions",
+              "Webflow CMS",
+              "GSAP",
+              "Figma"
+            ]
+          },
+          {
+            "title": "Outcome",
+            "paragraphs": [
+              "Created a complete, reusable Webflow template that combines modern agritech branding with responsive development, CMS functionality, interactive experiences, and a scalable page structure suitable for agriculture and technology businesses."
+            ],
+            "tools": []
+          }
+        ],
+        "images": []
+      }
+    }
+  ],
+  "services": {
+    "label": "WHAT I DO",
+    "title": "Solutions that go beyond the canvas",
+    "description": "I build fast, scalable and high-performing websites using Webfiow and modern technologies. From creative interactions to complex integrations, I bring ideas to life.",
+    "items": [
+      {
+        "title": "Webflow Development",
+        "description": "Pixel-precise, responsive websites built in Webflow from Figma and other design systems."
+      },
+      {
+        "title": "Webflow CMS",
+        "description": "Scalable CMS structures that make content easy to manage, update, and grow."
+      },
+      {
+        "title": "Interactions & Animation",
+        "description": "Smooth, purposeful interactions using Webflow, GSAP, Splide, Swiper, and custom JavaScript."
+      },
+      {
+        "title": "Custom JavaScript",
+        "description": "Custom functionality that extends Webflow beyond its native capabilities."
+      },
+      {
+        "title": "API & Integrations",
+        "description": "Connecting websites with CRMs, forms, booking systems, automation tools, and external APIs."
+      },
+      {
+        "title": "Performance & SEO",
+        "description": "Optimized websites focused on speed, accessibility, technical SEO, and a better user experience."
+      }
+    ]
+  },
+  "process": {
+    "label": "My Process",
+    "title": "From design to deployment, I build with purpose.",
+    "description": "A structured development process that turns ideas and designs into scalable, responsive Webflow experiences.",
+    "hiddenInSource": true,
+    "items": [
+      {
+        "title": "Discover",
+        "description": "Understand the goals, audience, content structure, and technical requirements."
+      },
+      {
+        "title": "Structure",
+        "description": "Plan the Webflow architecture, CMS collections, reusable components, and responsive behavior."
+      },
+      {
+        "title": "Build",
+        "description": "Transform designs into clean, responsive Webflow builds with semantic structure and scalable classes."
+      },
+      {
+        "title": "Enhance",
+        "description": "Add interactions, animations, custom JavaScript, integrations, and performance improvements."
+      },
+      {
+        "title": "Launch",
+        "description": "Test across devices and browsers, optimize the experience, and prepare the site for production."
+      }
+    ]
+  },
+  "about": {
+    "label": "About Me",
+    "title": "Hi, I'm Rifat ✦",
+    "paragraphs": [
+      "I'm a Webflow developer and frontend engineer who enjoys turning complex ideas into clean, interactive, and high-performing websites.",
+      "With 2+ years of professional Webflow experience and 3+ years of coding experience, I've worked across a wide range of websites — from marketing sites and CMS-driven platforms to custom interactions and third-party integrations.",
+      "My approach sits between design and development. I care about the details designers care about while thinking about performance, scalability, maintainability, and functionality like a developer.",
+      "Whether it's translating a Figma design into Webflow, building a flexible CMS, creating custom animations, or connecting a website to external services, I focus on building things that work as well as they look."
+    ],
+    "images": [
+      "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a71da014d114675ed51bde8_image%205%20(1).webp",
+      "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8c3f19e4a3eeb5f8502ee9_ChatGPT_Image_Aug_24__2026__06_53_11_PM-removebg-preview.webp"
+    ],
+    "resumeUrl": "https://drive.google.com/file/d/1y2YETEYA3TqDZoclJnguYX-fy14n95-C/view?usp=sharing",
+    "socials": [
+      "https://www.linkedin.com/in/rifat-rabbi/",
+      "https://instagram.com",
+      "mailto:rifatrabby78@gmail.com?subject=From%20portfolio",
+      "https://wa.me/8801785548761"
+    ]
+  },
+  "why": {
+    "label": "WHY HIRE ME",
+    "title": "More than a developer. A problem solver.",
+    "description": "Good websites aren't just about writing code. They're about understanding the problem, making the right technical decisions, and creating an experience that works for both users and businesses.",
+    "items": [
+      {
+        "title": "Pixel Precision",
+        "description": "I care about the details — from spacing and typography to responsive behavior and animation."
+      },
+      {
+        "title": "Clean Development",
+        "description": "Structured, maintainable code and scalable Webflow builds that are easier to manage and evolve."
+      },
+      {
+        "title": "Technical Depth",
+        "description": "Comfortable working across Webflow, JavaScript, APIs, CMS platforms, and modern frontend technologies."
+      },
+      {
+        "title": "Business Mindset",
+        "description": "I don't build just to make things look good. I build with the user's experience and business goals in mind."
+      }
+    ]
+  },
+  "journey": {
+    "label": "My Journey",
+    "title": "Experience that drives excellence.",
+    "description": "My professional journey has focused on building, improving, and delivering production websites while working closely with designers, developers, and clients.",
+    "items": [
+      {
+        "title": "Webflow Developer",
+        "organization": "Mahdex · project-based",
+        "date": "Feb 2026 - Present",
+        "description": "Building production-ready Webflow templates for a global marketplace, focusing on responsive development, CMS architecture, reusable components, interactions, and performance. Creating polished, scalable templates designed for modern businesses and real-world use cases.",
+        "tools": ["Webflow", "CMS", "GSAP", "Splide", "Swiper", "Figma"]
+      },
+      {
+        "title": "Webflow Developer",
+        "organization": "Softvence LLC · Full-time",
+        "date": "Feb 2024 - June 2026",
+        "description": "Developed and maintained responsive Webflow websites for client projects, translating designs into production-ready experiences with a strong focus on pixel accuracy, responsive behavior, CMS implementation, and custom interactions.",
+        "tools": [
+          "Webflow",
+          "CMS",
+          "JavaScript",
+          "GSAP",
+          "WhaleSync",
+          "Airtable",
+          "Zapier",
+          "HubSpot",
+          "Calendly",
+          "GTM",
+          "Booking platforms",
+          "Automation tools",
+          "Figma",
+          "HTML",
+          "CSS"
+        ]
+      },
+      {
+        "title": "Webflow Developer",
+        "organization": "Rakspire Agency · Project-based",
+        "date": "Jun 2025 - Present",
+        "description": "Delivered Webflow websites from design to production, translating UI designs into responsive and interactive experiences. Worked across CMS structures, custom interactions, responsive layouts, and third-party integrations based on project requirements.",
+        "tools": ["Webflow", "CMS", "GSAP", "Splide", "Swiper", "Figma"]
+      },
+      {
+        "title": "Project Manager — Web Development",
+        "organization": "Akij Company · Project-based",
+        "date": "Nov 2024 – Aug 2025",
+        "description": "Managed a web development team on a project-based engagement, coordinating requirements, development tasks, timelines, stakeholders, and project delivery. Worked closely with the team to maintain development quality and keep projects aligned with business requirements.",
+        "tools": [
+          "Project Management",
+          "Team Leadership",
+          "Web Development",
+          "Coordination",
+          "Custom Code"
+        ]
+      },
+      {
+        "title": "Complete Full-Stack Web Development Course",
+        "organization": "Programming Hero",
+        "date": "2023 - 2024",
+        "description": "Completed professional training in full-stack web development, gaining practical experience across frontend and backend development, APIs, databases, authentication, and modern web application architecture.",
+        "tools": [
+          "JavaScript",
+          "React",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "REST API",
+          "Git",
+          "Next.js"
+        ]
+      },
+      {
+        "title": "Bsc in Computer Science & Technology",
+        "organization": "Chongqing University of Posts and Telecommunications (CQUPT)",
+        "date": "2018 - 2022",
+        "description": "Completed my undergraduate studies at Chongqing University of Posts and Telecommunications, building a strong foundation in technology, computing, and analytical problem-solving.",
+        "tools": []
+      }
+    ]
+  },
+  "testimonials": {
+    "label": "Clients love working with me",
+    "title": "Real stories from real clients.",
+    "description": "",
+    "hiddenInSource": true,
+    "items": [
+      {
+        "quote": "\"Nova is a rare talent. Craft, taste and execution — all delivered without drama and beyond expectations.\"",
+        "name": "Ava Sinclair",
+        "role": "Founder, Finova"
+      },
+      {
+        "quote": "\"Nova is a rare talent. Craft, taste and execution — all delivered without drama and beyond expectations.\"",
+        "name": "Ava Sinclair",
+        "role": "Founder, Finova"
+      },
+      {
+        "quote": "\"Nova is a rare talent. Craft, taste and execution — all delivered without drama and beyond expectations.\"",
+        "name": "Ava Sinclair",
+        "role": "Founder, Finova"
+      },
+      {
+        "quote": "\"Nova is a rare talent. Craft, taste and execution — all delivered without drama and beyond expectations.\"",
+        "name": "Ava Sinclair",
+        "role": "Founder, Finova"
+      },
+      {
+        "quote": "\"Nova is a rare talent. Craft, taste and execution — all delivered without drama and beyond expectations.\"",
+        "name": "Ava Sinclair",
+        "role": "Founder, Finova"
+      },
+      {
+        "quote": "\"Nova is a rare talent. Craft, taste and execution — all delivered without drama and beyond expectations.\"",
+        "name": "Ava Sinclair",
+        "role": "Founder, Finova"
+      },
+      {
+        "quote": "\"Nova is a rare talent. Craft, taste and execution — all delivered without drama and beyond expectations.\"",
+        "name": "Ava Sinclair",
+        "role": "Founder, Finova"
+      }
+    ]
+  },
+  "tech": {
+    "label": "MY TECH STACK",
+    "title": "The tools behind my builds",
+    "description": "A combination of visual development, frontend technologies, animation libraries, CMS platforms, and integrations that help me turn designs into production-ready experiences.",
+    "groups": [
+      {
+        "title": "Core",
+        "items": [
+          {
+            "name": "Webflow",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a71e28ef2a8cb74a9aa839b_Mark_Logo_Blue%201.webp"
+          },
+          {
+            "name": "HTML",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a805b42e93dbeea582a4774_skill-icons--html.svg"
+          },
+          {
+            "name": "CSS",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060297cc178f8e01537e9_skill-icons--css.svg"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060297f709160fa51845e_skill-icons--javascript.svg"
+          },
+          {
+            "name": "Figma",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a806029e93dbeea582b2c21_devicon--figma.svg"
+          }
+        ]
+      },
+      {
+        "title": "Animation",
+        "items": [
+          {
+            "name": "Webflow Interactions",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a807599146af24c1f25ba9f_ph--sparkle.svg"
+          },
+          {
+            "name": "GSAP",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060298e351d6e5e039d62_thesvg-color--gsap.svg"
+          },
+          {
+            "name": "Splide",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060297a61e6094ad1fe01_icon-park--sliding-horizontal.svg"
+          },
+          {
+            "name": "Swiper",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a806029146af24c1f21f89d_thesvg-color--swiper.svg"
+          }
+        ]
+      },
+      {
+        "title": "CMS & Data",
+        "items": [
+          {
+            "name": "Webflow CMS",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8074f1e93dbeea582e90b8_lucide--database.svg"
+          },
+          {
+            "name": "Airtable",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060282dfe53624a778aa9_logos--airtable.svg"
+          },
+          {
+            "name": "WhaleSync",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a806029eaa52d7dcd3ca33c_67b94ce4e54f8ef042caacaf_whalesync-avatar.webp"
+          },
+          {
+            "name": "REST APIs",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a806028257ecdddd89cc5b8_material-icon-theme--apiblueprint.svg"
+          },
+          {
+            "name": "MongoDB",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a80602858006f0f4698b78e_skill-icons--mongodb.svg"
+          }
+        ]
+      },
+      {
+        "title": "Integrations",
+        "items": [
+          {
+            "name": "Zapier",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a80602825f6e04430de1410_simple-icons--zapier.svg"
+          },
+          {
+            "name": "HubSpot",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060282cd3d9bcbe0974a0_thesvg-color--hubspot.svg"
+          },
+          {
+            "name": "Calendly",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a806028d2bce427c13a7822_thesvg-color--calendly.svg"
+          },
+          {
+            "name": "GTM",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a80602898d58d633bdd39c2_selfhst--google-tag-manager.svg"
+          },
+          {
+            "name": "Booking platforms",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a80602803ff3bd567a9ed4b_mdi--calendar-check-outline.svg"
+          },
+          {
+            "name": "Automation tools",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a80602903ff3bd567a9ed5f_gcp--workflows.svg"
+          }
+        ]
+      },
+      {
+        "title": "Development",
+        "items": [
+          {
+            "name": "Webflow",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a71e28ef2a8cb74a9aa839b_Mark_Logo_Blue%201.webp"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060297f709160fa51845e_skill-icons--javascript.svg"
+          },
+          {
+            "name": "React",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8060284a4c8f00bb2fa08c_material-icon-theme--react-ts.svg"
+          },
+          {
+            "name": "Next.js",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a806029d8bebf05f9b352f9_logos--nextjs-icon.svg"
+          },
+          {
+            "name": "Node.js",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a8061a97a61e6094ad23976_logos--nodejs-icon.svg"
+          },
+          {
+            "name": "Express.js",
+            "icon": "https://cdn.prod.website-files.com/691311caaac7f68963f2a533/6a80602833c7856197081b4c_skill-icons--expressjs-light.svg"
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Have a project or opportunity? Let's build something great.",
+    "description": "Whether you need a high-converting Webflow website, a complex CMS build, custom interactions, or help bringing an existing site to the next level — I'd love to hear what you're working on.",
+    "whatsapp": "https://wa.me/8801785548761",
+    "email": "rifatrabby78@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/rifat-rabbi/"
+  }
+}

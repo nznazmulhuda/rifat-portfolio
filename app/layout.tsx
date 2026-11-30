@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Axion Studio — Independent design. Lasting impact.",
+  title: "Rifat Hossain — Webflow Developer & Frontend Engineer",
   description:
-    "An independent digital design studio. Strategy, brand identities and websites for brands ready to define their category.",
+    "Webflow Developer & Frontend Engineer specializing in high-performance websites, CMS architecture, custom interactions, and third-party integrations.",
   openGraph: {
-    title: "Axion Studio",
-    description:
-      "Strategy-led creatives. Digital experiences with a point of view.",
+    title: "Rifat Hossain — Webflow Developer & Frontend Engineer",
+    description: "Building high-performing websites that drive results.",
     type: "website",
   },
 };

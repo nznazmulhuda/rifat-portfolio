@@ -1,7 +1,7 @@
 {
-  "name": "axion-studio",
+  "name": "rifat-portfolio",
   "version": "1.0.0",
-  "description": "",
+  "description": "Rifat Hossain — Webflow Developer & Frontend Engineer portfolio",
   "main": "index.js",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
