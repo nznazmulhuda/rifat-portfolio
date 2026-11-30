@@ -1063,12 +1063,19 @@ footer {
   font-size: 11px;
 }
 .footer-wordmark {
-  font-size: clamp(150px, 25vw, 365px);
-  font-weight: 500;
+  font-size: 190px;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.075em;
   margin: 45px 0 25px;
   position: relative;
+  text-align: center;
+}
+
+@media (max-width: 809px) {
+  .footer-wordmark {
+    font-size: 46px;
+  }
 }
 .wordmark-dot {
   color: var(--orange);
@@ -1245,6 +1252,9 @@ footer {
 .mobile-menu > a > span {
   font-size: 11px;
   color: var(--muted);
+}
+.mobile-menu > a > .roll-window {
+  color: white;
 }
 .mobile-menu > a > svg {
   margin-left: auto;
@@ -1717,7 +1727,7 @@ footer {
     display: none;
   }
   .footer-wordmark {
-    font-size: 29vw;
+    /* font-size: 29vw; */
     margin: 45px 0 30px;
   }
   .footer-bottom {
@@ -2398,9 +2408,6 @@ footer {
 .wordmark-dot {
   display: inline-block;
   transition: transform 0.65s var(--motion-ease);
-}
-.footer-wordmark:hover .wordmark-dot {
-  transform: translateY(-10px) rotate(12deg);
 }
 .detail-modal {
   animation: dialog-enter 0.52s var(--motion-ease) both;

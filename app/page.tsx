@@ -140,7 +140,7 @@ function MobileMenu() {
           <ArrowUpRight size={26} />
         </a>
       ))}
-      <RollButton href={content.contact.whatsapp} onClick={close}>
+      <RollButton dark href={content.contact.whatsapp} onClick={close}>
         Let’s Talk
       </RollButton>
     </div>
@@ -752,7 +752,7 @@ export default function Home() {
             </a>
           </div>
           <div className="footer-wordmark">
-            rifat<span className="wordmark-dot">.</span>
+            RIFAT HOSSAIN<span className="wordmark-dot">.</span>
           </div>
           <div className="footer-bottom">
             <span>
